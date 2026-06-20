@@ -6,7 +6,7 @@ public class IniciarSesion extends javax.swing.JFrame {
 
     public IniciarSesion() {
         initComponents();
-
+        this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
     }
 
     @SuppressWarnings("unchecked")
@@ -24,6 +24,7 @@ public class IniciarSesion extends javax.swing.JFrame {
         jLabelEscalable1 = new Labels.JLabelEscalable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMaximumSize(new java.awt.Dimension(1000, 1000));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel2.setToolTipText("");
@@ -87,10 +88,10 @@ public class IniciarSesion extends javax.swing.JFrame {
         });
         jPanel2.add(btnIniciarSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 480, -1, -1));
 
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 120, 770, 650));
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 0, 770, 650));
 
         jLabelEscalable1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/FondoLogin.png"))); // NOI18N
-        getContentPane().add(jLabelEscalable1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, -1, -1));
+        getContentPane().add(jLabelEscalable1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 1190, 530));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -108,6 +109,7 @@ public class IniciarSesion extends javax.swing.JFrame {
     }//GEN-LAST:event_txtContrasenaMousePressed
 
     private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
+        
         if (jCheckBox1.isSelected()) {
             txtContrasena.setEchoChar((char) 0); // Muestra la contraseña
         } else {
@@ -123,7 +125,7 @@ public class IniciarSesion extends javax.swing.JFrame {
 
         // 2. Validar que los campos no estén vacíos
         if (correoUsuario.isEmpty() || contrasena.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Por favor, complete todos los campos.", "Campos Vacíos", javax.swing.JOptionPane.WARNING_MESSAGE);
+            javax.swing.JOptionPane.showMessageDialog(this, "Por favor, complete todos los campos.", "Campos Vacíos", javax.swing.JOptionPane.ERROR_MESSAGE);
             return;
         }
 
@@ -152,7 +154,7 @@ public class IniciarSesion extends javax.swing.JFrame {
                         String nombreUsuario = rs.getString("Nombre");
 
                         // Usa la ruta del paquete correcto (si es Main, cámbialo a Main.pnlPantallaP)
-                        Main.pnlPantallaP interfazMenu = new Main.pnlPantallaP();
+                        GUI.MenuAdministrador interfazMenu = new GUI.MenuAdministrador();
 
                         // Enviamos el rol verificado de la Base de Datos
                         interfazMenu.aplicarPermisos(rolUsuario);
@@ -195,41 +197,7 @@ public class IniciarSesion extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(IniciarSesion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(IniciarSesion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(IniciarSesion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(IniciarSesion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new IniciarSesion().setVisible(true);
-            }
-        });
-    }
-    
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
